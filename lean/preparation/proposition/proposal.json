@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take arbitrary finite dimensions $m_1,n_1,m_2,n_2$. Let $A_1,A_2\\in\\mathbb C^{m_1\\times n_1}$ and $B_1,B_2\\in\\mathbb C^{m_2\\times n_2}$.",
+      "id": "complex-rectangular-domains",
+      "lean_fragment": "∀ (m₁ n₁ m₂ n₂ : ℕ)\n    (A₁ A₂ : Matrix (Fin m₁) (Fin n₁) ℂ)\n    (B₁ B₂ : Matrix (Fin m₂) (Fin n₂) ℂ),\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each pair is linearly independent over $\\mathbb C$, so the bipartite matrix $X$ has Schmidt rank exactly two.",
+      "id": "exact-schmidt-rank-two",
+      "lean_fragment": "LinearIndependent ℂ ![A₁, A₂] →\n    LinearIndependent ℂ ![B₁, B₂] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X=A_1\\otimes B_1+A_2\\otimes B_2,\\qquad",
+      "id": "kronecker-sum",
+      "lean_fragment": "(A₁ ⊗ₖ B₁ + A₂ ⊗ₖ B₂).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X^\\Gamma=A_1^{\\mathsf T}\\otimes B_1+A_2^{\\mathsf T}\\otimes B_2.\n$$\n\nThe superscript $\\mathsf T$ denotes ordinary transpose.",
+      "id": "first-factor-partial-transpose",
+      "lean_fragment": "(A₁.transpose ⊗ₖ B₁ + A₂.transpose ⊗ₖ B₂).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nh_A=\\operatorname{rank}[A_1\\;\\; A_2],\\qquad\nv_A=\\operatorname{rank}\\begin{bmatrix}A_1\\\\ A_2\\end{bmatrix}.\n$$",
+      "id": "first-pair-concatenation-ranks",
+      "lean_fragment": "(Matrix.fromRows A₁ A₂).rank = 2 * (Matrix.fromCols A₁ A₂).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "To define $h_B$ and $v_B$, substitute $B_1,B_2$ for $A_1,A_2$ in these formulas.",
+      "id": "second-pair-concatenation-ranks",
+      "lean_fragment": "(Matrix.fromRows B₁ B₂).rank = 2 * (Matrix.fromCols B₁ B₂).rank",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{rank} X^\\Gamma = 2\\operatorname{rank} X\n\\quad\\Longleftrightarrow\\quad\n\\bigl(v_A=2h_A \\land v_B=2h_B\\bigr)\n\\;\\lor\\;\n\\bigl(h_A=2v_A \\land h_B=2v_B\\bigr).\n$$",
+      "id": "both-directions-of-saturation",
+      "lean_fragment": "    ((A₁.transpose ⊗ₖ B₁ + A₂.transpose ⊗ₖ B₂).rank =\n        2 * (A₁ ⊗ₖ B₁ + A₂ ⊗ₖ B₂).rank ↔\n      ((Matrix.fromRows A₁ A₂).rank = 2 * (Matrix.fromCols A₁ A₂).rank ∧\n        (Matrix.fromRows B₁ B₂).rank = 2 * (Matrix.fromCols B₁ B₂).rank) ∨\n      ((Matrix.fromCols A₁ A₂).rank = 2 * (Matrix.fromRows A₁ A₂).rank ∧\n        (Matrix.fromCols B₁ B₂).rank = 2 * (Matrix.fromRows B₁ B₂).rank))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a necessary and sufficient test for saturation using the horizontal and vertical concatenation ranks of the two coefficient pairs.",
+      "credit": "Nalan Wang and Lin Chen posed the question and developed special cases and reductions. The precise two-branch criterion and proof are due to the TrureTuring contributors in the pinned declaration.",
+      "motivation": "Wang and Chen ask for the equality cases of the partial-transpose rank bound for Schmidt-rank-two matrices in arbitrary rectangular dimensions in Section VI of arXiv:2508.18644v1.",
+      "statement": "Wang and Chen ask when the partial-transpose rank bound is attained for bipartite matrices of Schmidt rank two in arbitrary rectangular dimensions. For the two coefficient pairs, form the sum of Kronecker products and its first-factor partial transpose.\n\n$$\nX=A_1\\otimes B_1+A_2\\otimes B_2,\\qquad\nX^\\Gamma=A_1^{\\mathsf T}\\otimes B_1+A_2^{\\mathsf T}\\otimes B_2.\n$$\n\nThe superscript $\\mathsf T$ denotes ordinary transpose. Let $h_A$ and $v_A$ be the horizontal and vertical concatenation ranks, respectively.\n\n$$\nh_A=\\operatorname{rank}[A_1\\;\\; A_2],\\qquad\nv_A=\\operatorname{rank}\\begin{bmatrix}A_1\\\\ A_2\\end{bmatrix}.\n$$\n\nTo define $h_B$ and $v_B$, substitute $B_1,B_2$ for $A_1,A_2$ in these formulas. Prove the following necessary and sufficient condition for equality in the bound.\n\n$$\n\\operatorname{rank} X^\\Gamma = 2\\operatorname{rank} X\n\\quad\\Longleftrightarrow\\quad\n\\bigl(v_A=2h_A \\land v_B=2h_B\\bigr)\n\\;\\lor\\;\n\\bigl(h_A=2v_A \\land h_B=2v_B\\bigr).\n$$",
+      "title": "Wang–Chen’s equality problem for the partial-transpose rank bound at Schmidt rank two"
+    },
+    "zh": {
+      "contribution": "目标用两对系数矩阵的横向与纵向拼接秩刻画取等，并要求充要条件的两个方向。",
+      "credit": "Nalan Wang 与 Lin Chen 提出原题并研究特例与归约。明确的两分支判据及其证明由 TrureTuring 贡献者在固定 Lean 声明中给出。",
+      "motivation": "Wang 与 Chen 在 arXiv:2508.18644v1 的第 VI 节询问任意长方形尺寸下，Schmidt 秩恰为二的双体矩阵何时达到部分转置的秩上界。",
+      "statement": "Wang 与 Chen 问，对于任意长方形尺寸、Schmidt 秩恰为二的双体矩阵，部分转置的秩上界何时取等。由两对系数矩阵构造 Kronecker 积之和，并对第一因子取部分转置。\n\n$$\nX=A_1\\otimes B_1+A_2\\otimes B_2,\\qquad\nX^\\Gamma=A_1^{\\mathsf T}\\otimes B_1+A_2^{\\mathsf T}\\otimes B_2.\n$$\n\n上标 $\\mathsf T$ 表示普通转置。记 $h_A$ 和 $v_A$ 分别为横向拼接和纵向拼接的秩。\n\n$$\nh_A=\\operatorname{rank}[A_1\\;\\; A_2],\\qquad\nv_A=\\operatorname{rank}\\begin{bmatrix}A_1\\\\ A_2\\end{bmatrix}.\n$$\n\n用 $B_1,B_2$ 替换上式中的 $A_1,A_2$，定义 $h_B$ 和 $v_B$。证明下列等号成立的充要条件。\n\n$$\n\\operatorname{rank} X^\\Gamma = 2\\operatorname{rank} X\n\\quad\\Longleftrightarrow\\quad\n\\bigl(v_A=2h_A \\land v_B=2h_B\\bigr)\n\\;\\lor\\;\n\\bigl(h_A=2v_A \\land h_B=2v_B\\bigr).\n$$",
+      "title": "Wang–Chen 的 Schmidt 秩二矩阵部分转置秩上界等号问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034155-F4E3-WangChenSchmidtRankTwoPartialTransposeSaturation",
+  "review_scope": {
+    "boundary_cases": "Zero dimensions and one-dimensional coefficient spaces cannot admit two independent coefficients. All other rectangular dimensions are included subject to the two independence assumptions.",
+    "correspondence": {
+      "conclusion": "The equality in the factor-two version of Eq. (3) is equivalent to either both vertical ranks doubling the horizontal ranks or both horizontal ranks doubling the vertical ranks.",
+      "correspondence": "The frozen matrix binders, transpose, Kronecker products, block concatenations and rank equality express the decoded bilingual statement. Both implications and the shared orientation across the two pairs are explicit.",
+      "definitions": "Definition 4 and Lemma 6 use rectangular complex coefficients and Kronecker products. The target uses ordinary transpose of the first factors and the two horizontal and two vertical block ranks.",
+      "hypotheses": "The dimensions are arbitrary naturals, and each coefficient pair is linearly independent over ℂ. The two independence conditions encode exact Schmidt rank two.",
+      "reviewer": "site-review-eYsQ2v4YiJsoKhWa_lgN-HnfUzuAM9u0gG9sZUBsxu0",
+      "scope": "This target formalizes the first open question in Section VI. The next two sentences ask separate questions about larger Schmidt rank and construction of rank-preserving matrices.",
+      "source_statement": "The first paragraph of Section VI on printed and PDF p. 20 asks for saturation at Schmidt rank two in arbitrary dimensions. The partial transpose and Schmidt rank are defined in Section II, pp. 2–3."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its matrix operations and linear independence. The proof candidate separately cites the pinned TrureTuring declaration.",
+    "domains": "The four independent finite dimensions index complex matrix spaces via Fin. Each Kronecker sum has product indices, and the partial transpose swaps the first factor’s row and column roles.",
+    "nonvacuity": "In each factor take the two distinct coordinate rows of length two. The original rank is one and the first-factor partial transpose has rank two, realizing the first branch. Taking both pairs as the corresponding columns realizes the second branch.",
+    "preparer": "site-publication-20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
+    "reviewer": "site-review-eYsQ2v4YiJsoKhWa_lgN-HnfUzuAM9u0gG9sZUBsxu0",
+    "source_sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f",
+    "target_digest": "31915fec77f2aeeafa81d8155b2a4ceb972f353c5b78f0a279cf4df379684e65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nalan Wang",
+      "Lin Chen"
+    ],
+    "locator": "§VI, Conclusions, first paragraph, printed and PDF p. 20, the open problem for Schmidt-rank-two matrices “with any dimensions”. See §II, Definition 4 and Lemma 6, Eq. (3), p. 3, for Schmidt rank and the rank bound.",
+    "path": "README.md",
+    "prior_credit": "Nalan Wang and Lin Chen posed the arbitrary-dimension Schmidt-rank-two equality problem in §VI. Their §§III–IV analyze row or column factors and two-by-two factors, and §V develops a rank-two reduction. The TrureTuring contributors prove the full characterization by four concatenation ranks in the cited Lean declaration.",
+    "revision": "20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
+    "sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f"
+  },
+  "source_digest": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f",
+  "sources": {
+    "README.md": {
+      "sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m₁ n₁ m₂ n₂ : ℕ)\n    (A₁ A₂ : Matrix (Fin m₁) (Fin n₁) ℂ)\n    (B₁ B₂ : Matrix (Fin m₂) (Fin n₂) ℂ),\n    LinearIndependent ℂ ![A₁, A₂] →\n    LinearIndependent ℂ ![B₁, B₂] →\n    ((A₁.transpose ⊗ₖ B₁ + A₂.transpose ⊗ₖ B₂).rank =\n        2 * (A₁ ⊗ₖ B₁ + A₂ ⊗ₖ B₂).rank ↔\n      ((Matrix.fromRows A₁ A₂).rank = 2 * (Matrix.fromCols A₁ A₂).rank ∧\n        (Matrix.fromRows B₁ B₂).rank = 2 * (Matrix.fromCols B₁ B₂).rank) ∨\n      ((Matrix.fromCols A₁ A₂).rank = 2 * (Matrix.fromRows A₁ A₂).rank ∧\n        (Matrix.fromCols B₁ B₂).rank = 2 * (Matrix.fromRows B₁ B₂).rank))\n",
+    "state": "preparing",
+    "target_digest": "31915fec77f2aeeafa81d8155b2a4ceb972f353c5b78f0a279cf4df379684e65"
+  },
+  "target_id": "proposition"
+}
