@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero row or column dimension makes the corresponding matrix space zero-dimensional and prevents an independent pair.",
+      "clause": "complex-rectangular-domains",
+      "conclusion": "The whole equality classification applies at every dimension for which both coefficient pairs satisfy the independence conditions.",
+      "definitions": "The spaces Matrix (Fin m₁) (Fin n₁) ℂ and Matrix (Fin m₂) (Fin n₂) ℂ are the two rectangular complex matrix spaces in Definition 4.",
+      "dependencies": "The dimension notation uses Mathlib finite index types and complex matrices. The paper’s domain is given in Section II, Definition 4.",
+      "hypotheses": "A₁ and A₂ have the same first shape, and B₁ and B₂ have the same second shape. The two shapes may be chosen independently.",
+      "nonvacuity": "Taking both matrix spaces of size one by two supplies the distinct independent coordinate rows e₁ᵀ and e₂ᵀ.",
+      "quantifiers": "All four dimensions are universally quantified natural numbers, and all four coefficient matrices are universally quantified at those dimensions.",
+      "scope_and_credit": "Wang and Chen specify arbitrary dimensions in Section VI. The frozen quantifiers spell out that range without square or fixed-size assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient, a proportional pair, or a coefficient space of dimension below two fails the relevant independence hypothesis.",
+      "clause": "exact-schmidt-rank-two",
+      "conclusion": "The target classifies tensors of exact Schmidt rank two. An exact two-term decomposition of any such tensor has independent coefficient pairs.",
+      "definitions": "For two Kronecker terms, independent A coefficients give a two-dimensional span of coefficient vectors across the blocks. Independent B coefficients carry that span to a two-dimensional block span, the Schmidt rank in Section II.",
+      "dependencies": "Section II defines Schmidt rank through the span of blocks. Definition 4 and the independent families in Lemma 6 give the two-term model.",
+      "hypotheses": "The two LinearIndependent hypotheses are over ℂ. A dependent pair collapses the corresponding span to dimension at most one.",
+      "nonvacuity": "Two coordinate row matrices of size one by two in each factor give a Schmidt-rank-two tensor and satisfy both Lean hypotheses.",
+      "quantifiers": "For each choice of dimensions and coefficients, the iff is asserted under separate independence hypotheses on the ordered pairs A and B.",
+      "scope_and_credit": "The rank-two restriction comes from the first question in Section VI. The concatenation-rank characterization belongs to the pinned TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Kronecker expression is defined also at empty dimensions. The independence hypotheses rule out those dimensions for admitted instances.",
+      "clause": "kronecker-sum",
+      "conclusion": "The right side of the saturation equality is twice the ordinary rank of this sum of the two paired products.",
+      "definitions": "The matrix Kronecker product uses product row and column index types. The term with index one and the term with index two are added entrywise.",
+      "dependencies": "The product is Mathlib’s Kronecker product ⊗ₖ. Section II, Definition 4 supplies the same decomposition into paired terms.",
+      "hypotheses": "A₁ and A₂ share their shape and B₁ and B₂ share theirs, so the two products have the same product shape.",
+      "nonvacuity": "Taking A and B both as the two distinct length-two coordinate rows produces the nonzero row with flattened entries 1, 0, 0, 1.",
+      "quantifiers": "The two labelled Kronecker terms are formed for every choice of the universally quantified A and B coefficients.",
+      "scope_and_credit": "The tensor decomposition is the paper’s mathematical object, with X used as a local name for the exact two-term case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rectangular A factors may change the total shape from m₁m₂ by n₁n₂ to n₁m₂ by m₁n₂, which preserves the meaningful comparison of ranks.",
+      "clause": "first-factor-partial-transpose",
+      "conclusion": "The left rank in the saturation equality is that of the partial transpose on the first subsystem described in Section II.",
+      "definitions": "Matrix.transpose swaps the row and column indices using ordinary transpose, and the matrix product of factors is the Kronecker product.",
+      "dependencies": "The target uses Mathlib Matrix.transpose and Kronecker operations. Lemma 6 explains the equivalence of the two subsystem versions of the rank bound.",
+      "hypotheses": "Transposed A₁ and A₂ share the swapped first shape and the B terms still share the second shape, so addition is defined.",
+      "nonvacuity": "With both pairs given by length-two coordinate rows, the first-factor partial transpose is the two-by-two identity matrix.",
+      "quantifiers": "For each matrix tuple, both A coefficients are transposed in their own shapes and the paired B coefficients are used in their given order.",
+      "scope_and_credit": "Section VI writes the bound using transposes of the A terms. The portal’s Γ specializes to that first-factor convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block ranks are natural numbers even for rectangular or empty index types. The target premises ensure each admitted pair has positive block ranks.",
+      "clause": "first-pair-concatenation-ranks",
+      "conclusion": "In the first branch the A vertical rank doubles the horizontal rank. In the second branch the A horizontal rank doubles the vertical rank.",
+      "definitions": "Matrix.fromCols places the A matrices side by side using a sum of column indices. Matrix.fromRows stacks the two blocks using a sum of row indices.",
+      "dependencies": "Mathlib Matrix.fromCols, Matrix.fromRows and Matrix.rank express the horizontal and vertical block ranks in the pinned criterion.",
+      "hypotheses": "The common row and column dimensions of A₁ and A₂ make both block concatenations typed. Only the pair’s independence is assumed.",
+      "nonvacuity": "The two length-two coordinate rows have horizontal rank one and vertical rank two. Their column transposes give the reverse rank pattern.",
+      "quantifiers": "The horizontal and vertical ranks of the same universally quantified A pair are used in both branches of the classification.",
+      "scope_and_credit": "The names h_A and v_A specify the ranks used by the TrureTuring characterization that answers the question in Section VI.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The second pair may have narrower or wider rectangular shape than the first. Empty second shapes admit no independent pair.",
+      "clause": "second-pair-concatenation-ranks",
+      "conclusion": "Each branch relates v_B to h_B in the same orientation as the A relation in that branch, as indicated by the conjunctions.",
+      "definitions": "Substituting B₁ and B₂ into the horizontal and vertical formulas gives the ranks of Matrix.fromCols B₁ B₂ and Matrix.fromRows B₁ B₂ respectively.",
+      "dependencies": "The second pair uses the same Mathlib concatenations and rank over its own finite index types and the same scalar field ℂ.",
+      "hypotheses": "The common second shape of the two B matrices is enough for both concatenations, and the B pair must be linearly independent over ℂ.",
+      "nonvacuity": "Choosing the B coefficients as the coordinate rows gives h_B equal to one and v_B equal to two, so the first branch can be met jointly.",
+      "quantifiers": "The same B pair is used throughout both branches with no relation imposed between the dimensions of the A and B pairs.",
+      "scope_and_credit": "The second pair substitution defines two of the four ranks in the TrureTuring answer. The paper poses the classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimensions range over all finite rectangles. Independence excludes zero factor spaces, and the criterion still applies when an admitted pair has a single row or column.",
+      "clause": "both-directions-of-saturation",
+      "conclusion": "The forward implication forces either both vertical ranks to double their horizontal ranks or both horizontal ranks to double their vertical ranks. Either paired condition implies the equality.",
+      "definitions": "Saturation is equality of the first-factor partial-transpose rank with twice the original matrix rank, and h and v are the four ordinary complex block ranks.",
+      "dependencies": "Section II, Lemma 6, Eq. (3) gives the factor-two bound for K equal to two. The classification is the iff at lines 669–675 of the pinned upstream declaration.",
+      "hypotheses": "Both LinearIndependent assumptions precede the iff. The rank bound, invertibility, special dimensions and auxiliary decomposition data are absent from its premises.",
+      "nonvacuity": "The coordinate-row pairs give rank X equal to one and partial-transpose rank equal to two. Their coordinate-column counterparts realize the other branch.",
+      "quantifiers": "The entire equivalence holds for every allowed size and every pair of independent coefficient pairs, with no existential choice of a decomposition in its conclusion.",
+      "scope_and_credit": "Wang and Chen pose the equality problem in Section VI. The TrureTuring declaration supplies the complete condition and proves both directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37a8e2c26d9d5b915105c3f6ac5824840df61a8f2bf61f51094b46c67926b637",
+  "repository": "lean4human/L4H-20261210-034155-F4E3-WangChenSchmidtRankTwoPartialTransposeSaturation",
+  "reviewer_operation": "site-review-eYsQ2v4YiJsoKhWa_lgN-HnfUzuAM9u0gG9sZUBsxu0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section II supplies the complex rectangular domains, first-factor transpose, Schmidt rank, and Eq. (3) with its first-factor equivalent. Section VI asks for all saturation cases at exact Schmidt rank two. The frozen target quantifies over all four dimensions and both independent coefficient pairs. Its two-branch iff states all necessity and sufficiency conditions of the cited criterion, giving the classification asked for in that one sentence. The remaining Section VI questions concern different conclusions and each has its own source coordinate.",
+  "source_digest": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f",
+  "target_id": "proposition"
+}
