@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034155-F4E3-WangChenSchmidtRankTwoPartialTransposeSaturation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Wang and Chen ask when the partial-transpose rank bound is attained for bipartite matrices of Schmidt rank two in arbitrary rectangular dimensions. For the two coefficient pairs, form the sum of Kronecker products and its first-factor partial transpose.\n\n$$\nX=A_1\\otimes B_1+A_2\\otimes B_2,\\qquad\nX^\\Gamma=A_1^{\\mathsf T}\\otimes B_1+A_2^{\\mathsf T}\\otimes B_2.\n$$\n\nThe superscript $\\mathsf T$ denotes ordinary transpose. Let $h_A$ and $v_A$ be the horizontal and vertical concatenation ranks, respectively.\n\n$$\nh_A=\\operatorname{rank}[A_1\\;\\; A_2],\\qquad\nv_A=\\operatorname{rank}\\begin{bmatrix}A_1\\\\ A_2\\end{bmatrix}.\n$$\n\nTo define $h_B$ and $v_B$, substitute $B_1,B_2$ for $A_1,A_2$ in these formulas. Prove the following necessary and sufficient condition for equality in the bound.\n\n$$\n\\operatorname{rank} X^\\Gamma = 2\\operatorname{rank} X\n\\quad\\Longleftrightarrow\\quad\n\\bigl(v_A=2h_A \\land v_B=2h_B\\bigr)\n\\;\\lor\\;\n\\bigl(h_A=2v_A \\land h_B=2v_B\\bigr).\n$$",
+          "title": "Wang–Chen’s equality problem for the partial-transpose rank bound at Schmidt rank two",
+          "value": "The criterion determines equality by four ordinary matrix ranks of the two coefficient pairs in every rectangular dimension."
+        },
+        "zh": {
+          "statement": "Wang 与 Chen 问，对于任意长方形尺寸、Schmidt 秩恰为二的双体矩阵，部分转置的秩上界何时取等。由两对系数矩阵构造 Kronecker 积之和，并对第一因子取部分转置。\n\n$$\nX=A_1\\otimes B_1+A_2\\otimes B_2,\\qquad\nX^\\Gamma=A_1^{\\mathsf T}\\otimes B_1+A_2^{\\mathsf T}\\otimes B_2.\n$$\n\n上标 $\\mathsf T$ 表示普通转置。记 $h_A$ 和 $v_A$ 分别为横向拼接和纵向拼接的秩。\n\n$$\nh_A=\\operatorname{rank}[A_1\\;\\; A_2],\\qquad\nv_A=\\operatorname{rank}\\begin{bmatrix}A_1\\\\ A_2\\end{bmatrix}.\n$$\n\n用 $B_1,B_2$ 替换上式中的 $A_1,A_2$，定义 $h_B$ 和 $v_B$。证明下列等号成立的充要条件。\n\n$$\n\\operatorname{rank} X^\\Gamma = 2\\operatorname{rank} X\n\\quad\\Longleftrightarrow\\quad\n\\bigl(v_A=2h_A \\land v_B=2h_B\\bigr)\n\\;\\lor\\;\n\\bigl(h_A=2v_A \\land h_B=2v_B\\bigr).\n$$",
+          "title": "Wang–Chen 的 Schmidt 秩二矩阵部分转置秩上界等号问题",
+          "value": "在任意长方形尺寸下，只需计算两对系数矩阵的四个拼接秩，即可判定秩上界何时取等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nalan Wang",
+          "Lin Chen"
+        ],
+        "locator": "§VI, Conclusions, first paragraph, printed and PDF p. 20, the open problem for Schmidt-rank-two matrices “with any dimensions”. See §II, Definition 4 and Lemma 6, Eq. (3), p. 3, for Schmidt rank and the rank bound.",
+        "path": "README.md",
+        "prior_credit": "Nalan Wang and Lin Chen posed the arbitrary-dimension Schmidt-rank-two equality problem in §VI. Their §§III–IV analyze row or column factors and two-by-two factors, and §V develops a rank-two reduction. The TrureTuring contributors prove the full characterization by four concatenation ranks in the cited Lean declaration.",
+        "revision": "20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
+        "sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f"
+      },
+      "state": "preparing",
+      "target_digest": "31915fec77f2aeeafa81d8155b2a4ceb972f353c5b78f0a279cf4df379684e65"
+    }
+  }
 }
