@@ -24,6 +24,30 @@
           "value": "在任意长方形尺寸下，只需计算两对系数矩阵的四个拼接秩，即可判定秩上界何时取等。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero dimensions and one-dimensional coefficient spaces cannot admit two independent coefficients. All other rectangular dimensions are included subject to the two independence assumptions.",
+        "correspondence": {
+          "conclusion": "The equality in the factor-two version of Eq. (3) is equivalent to either both vertical ranks doubling the horizontal ranks or both horizontal ranks doubling the vertical ranks.",
+          "correspondence": "The frozen matrix binders, transpose, Kronecker products, block concatenations and rank equality express the decoded bilingual statement. Both implications and the shared orientation across the two pairs are explicit.",
+          "definitions": "Definition 4 and Lemma 6 use rectangular complex coefficients and Kronecker products. The target uses ordinary transpose of the first factors and the two horizontal and two vertical block ranks.",
+          "hypotheses": "The dimensions are arbitrary naturals, and each coefficient pair is linearly independent over ℂ. The two independence conditions encode exact Schmidt rank two.",
+          "reviewer": "site-review-eYsQ2v4YiJsoKhWa_lgN-HnfUzuAM9u0gG9sZUBsxu0",
+          "scope": "This target formalizes the first open question in Section VI. The next two sentences ask separate questions about larger Schmidt rank and construction of rank-preserving matrices.",
+          "source_statement": "The first paragraph of Section VI on printed and PDF p. 20 asks for saturation at Schmidt rank two in arbitrary dimensions. The partial transpose and Schmidt rank are defined in Section II, pp. 2–3."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its matrix operations and linear independence. The proof candidate separately cites the pinned TrureTuring declaration.",
+        "domains": "The four independent finite dimensions index complex matrix spaces via Fin. Each Kronecker sum has product indices, and the partial transpose swaps the first factor’s row and column roles.",
+        "evidence": {
+          "audit_sha256": "315a8d5345468fff4701b09bf24cd1a7ec84ef864b282992715262e13700055e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37a8e2c26d9d5b915105c3f6ac5824840df61a8f2bf61f51094b46c67926b637"
+        },
+        "nonvacuity": "In each factor take the two distinct coordinate rows of length two. The original rank is one and the first-factor partial transpose has rank two, realizing the first branch. Taking both pairs as the corresponding columns realizes the second branch.",
+        "preparer": "site-publication-20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
+        "reviewer": "site-review-eYsQ2v4YiJsoKhWa_lgN-HnfUzuAM9u0gG9sZUBsxu0",
+        "source_sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f",
+        "target_digest": "31915fec77f2aeeafa81d8155b2a4ceb972f353c5b78f0a279cf4df379684e65"
+      },
       "source": {
         "authors": [
           "Nalan Wang",
@@ -35,7 +59,7 @@
         "revision": "20df5f32d6ee65ba5128f5377f7f9154bbfa7144",
         "sha256": "f17db0df9636e007e912515f30e51787db4cd8bfd73440d70a61d4de267f1b8f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31915fec77f2aeeafa81d8155b2a4ceb972f353c5b78f0a279cf4df379684e65"
     }
   }
